@@ -1,6 +1,7 @@
 import pygame
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from shot import Shot
+from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SHOOT_SPEED, PLAYER_SPEED, PLAYER_TURN_SPEED
 
 
 class Player(CircleShape):
@@ -34,13 +35,27 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
 
     def move(self, dt):
         # Create a unit vector pointing straight down from (0, 0) to (0, 1)
         unit_vector = pygame.Vector2(0, 1)
-        # Rotate the vector by the players rotation so it's pointing in the same direction as the played
+        # Rotate the vector by the players rotation so it's pointing in the same direction as the player
         rotated_vector = unit_vector.rotate(self.rotation)
         # Multiply by the PLAYER_SPEED * dt to represent the length the player should move within the current frame
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         # Add the vector to the players position to move them
         self.position += rotated_with_speed_vector
+
+    def shoot(self) -> None:
+        # Create a new shot object instance
+        shot = Shot(self.position[0], self.position[1])
+        # Create a unit vector pointing straight down from (0, 0) to (0, 1)
+        shot_position_vector = pygame.Vector2(0, 1)
+        # Rotate the vector by the players rotation so it's pointing in the same direction as the player
+        rotated_shot_vector = shot_position_vector.rotate(self.rotation)
+        # Multiply by the PLAYER_SHOOT_SPEED
+        rotated_shot_vector_with_speed = rotated_shot_vector * PLAYER_SHOOT_SPEED
+        # Set the shots velocity
+        shot.velocity = rotated_shot_vector_with_speed
