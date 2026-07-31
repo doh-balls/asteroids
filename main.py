@@ -1,4 +1,6 @@
+from asteroid import Asteroid
 from player import Player
+from asteroidfield import AsteroidField
 import pygame
 from constants import (
     SCREEN_HEIGHT,
@@ -18,11 +20,18 @@ def main():
     clock = pygame.time.Clock()
     # Instantiate Delta Time variable
     dt = 0.0
-    # Create updatable / drawable groups
+    # Create updatable / drawable / asteroids groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-    # Add Player class to the groups
+    asteroids = pygame.sprite.Group()
+    # Add Player class to the relevant groups
     Player.containers = (updatable, drawable)
+    # Add Asteroid class to the relevant groups
+    Asteroid.containers = (asteroids, updatable, drawable)
+    # Add Asteroidfield class to the relevant groups
+    AsteroidField.containers = (updatable)
+    # Create an Asteroidfield object
+    asteroidfield = AsteroidField()
     # Create a Player object
     player = Player(SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
     # Start game loop
